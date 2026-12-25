@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄 Christmas Celebration</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-tree"></i> CHRISTMAS
+        </div>
+        <nav class="header-nav">
+            <a href="#" data-page="home" class="nav-link active">🏠 Home</a>
+            <a href="#" data-page="wishes" class="nav-link">🎁 Get Wishes</a>
+            <a href="#" data-page="greeting" class="nav-link">💌 Greeting</a>
+            <a href="#" data-page="tune" class="nav-link">🎵 Christmas Tune</a>
+        </nav>
+    </header>
+
+    <!-- ========== MIDDLE – DYNAMIC CONTENT ========== -->
+    <main class="middle" id="appMiddle">
+
+        <!-- ----- HOME PAGE ----- -->
+        <div id="homePage" class="page">
+            <div class="merry-christmas">MERRY CHRISTMAS</div>
+            <div class="single-tree-icon">🎄</div>
+
+            <!-- Countdown -->
+            <div class="countdown-box" id="countdownBox">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">00</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">00</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">00</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">00</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+
+            <!-- Action links -->
+            <div class="action-links">
+                <a href="#" class="btn" data-page="wishes"><i class="fas fa-gift"></i> Get Wishes</a>
+                <a href="#" class="btn" data-page="greeting"><i class="fas fa-envelope-open-text"></i> Send Greeting</a>
+                <a href="#" class="btn" data-page="tune"><i class="fas fa-music"></i> Play Christmas Tune</a>
+            </div>
+
+            <!-- QR + contribution -->
+            <div class="qr-contribution">
+                <div class="qr-code">
+                    <i class="fas fa-qrcode"></i>
+                    <span style="font-size:0.7rem; display:block;">SCAN TO PAY</span>
+                </div>
+                <div class="contribute-text">
+                    <i class="fas fa-hand-holding-heart"></i> Contribute for Christmas
+                    <span>₹2</span>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 1rem; opacity: 0.9;">
+                <i class="fas fa-volume-up"></i> Sound: "Ha ha ha! Merry Christmas!" 🎅
+            </div>
+        </div>
+
+        <!-- ----- GET WISHES PAGE ----- -->
+        <div id="wishesPage" class="page hidden">
+            <div class="page-title">🎁 Get Wishes</div>
+            <div class="card-grid">
+                <div class="greeting-card">
+                    <i class="fas fa-star"></i>
+                    <h3>Peace &amp; Joy</h3>
+                    <p>May your days be merry and bright!</p>
+                </div>
+                <div class="greeting-card">
+                    <i class="fas fa-snowflake"></i>
+                    <h3>Winter Magic</h3>
+                    <p>Wishing you a season full of wonder.</p>
+                </div>
+                <div class="greeting-card">
+                    <i class="fas fa-gift"></i>
+                    <h3>Christmas Cheer</h3>
+                    <p>May all your wishes come true.</p>
+                </div>
+            </div>
+            <div style="text-align:center; margin-top: 2rem;">
+                <p><i class="fas fa-camera"></i> Upload your photo &amp; edit with Canva for a Christmas vibe! (Visualize the sparkle ✨)</p>
+            </div>
+            <button class="btn-back" data-page="home"><i class="fas fa-arrow-left"></i> Back to Home</button>
+        </div>
+
+        <!-- ----- GREETING PAGE ----- -->
+        <div id="greetingPage" class="page hidden">
+            <div class="page-title">💌 Send Greeting · Ruth's Gift Bag</div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+                <div style="font-size: 3rem; animation: bounce 1s infinite alternate;">🎒</div>
+                <p style="font-size: 1.5rem;"><i class="fas fa-running"></i> Ruth is running with a bag of gifts! 🏃‍♀️🎁</p>
+                <div class="greeting-card" style="width: 300px;">
+                    <i class="fas fa-gifts"></i>
+                    <h3>Gift Bag</h3>
+                    <p>Share the joy – send a greeting!</p>
+                </div>
+                <button class="btn" id="playGreetingSound" style="background:#f1c40f; color:#0b2b1e;">
+                    <i class="fas fa-volume-up"></i> Play "Ha ha ha! Merry Christmas!"
+                </button>
+            </div>
+            <button class="btn-back" data-page="home"><i class="fas fa-arrow-left"></i> Back to Home</button>
+        </div>
+
+        <!-- ----- PLAY CHRISTMAS TUNE PAGE ----- -->
+        <div id="tunePage" class="page hidden">
+            <div class="page-title">🎵 Play Christmas Tune</div>
+            <div style="text-align: center;">
+                <p>Choose your favourite Christmas tune:</p>
+                <select id="tuneDropdown" class="tune-dropdown">
+                    <option value="jingle">Jingle Bells</option>
+                    <option value="silent">Silent Night</option>
+                    <option value="feliz">Feliz Navidad</option>
+                    <option value="rudolph">Rudolph the Red-Nosed Reindeer</option>
+                </select>
+                <div class="tune-list-preview">
+                    <h4 style="color:#f1c40f; margin-bottom: 1rem;">🎶 Tune list</h4>
+                    <div class="tune-item"><span>🎄 Jingle Bells</span><span>⏱️ 2:30</span></div>
+                    <div class="tune-item"><span>🌟 Silent Night</span><span>⏱️ 3:10</span></div>
+                    <div class="tune-item"><span>🎅 Feliz Navidad</span><span>⏱️ 2:55</span></div>
+                    <div class="tune-item"><span>🦌 Rudolph ...</span><span>⏱️ 2:45</span></div>
+                </div>
+                <button class="btn" id="playTuneBtn" style="margin-top: 1.2rem;">
+                    <i class="fas fa-play"></i> Play selected tune
+                </button>
+            </div>
+            <button class="btn-back" data-page="home"><i class="fas fa-arrow-left"></i> Back to Home</button>
+        </div>
+
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-contact">
+            <a href="mailto:contact@xmas.com"><i class="fas fa-envelope"></i> contact@xmas.com</a>
+            <a href="https://www.linkedin.com/in/yourname" target="_blank"><i class="fas fa-id-card"></i> Portfolio Page</a>
+            <a href="C:\Users\Vivek_Pal\OneDrive\Desktop\Christmas-Project\Portfolio target="_blank"><i class="fas fa-address-card"></i> Business Card</a>
+            <a href="" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+        <div>© 2024 Christmas Celebration · Made with ❤️</div>
+    </footer>
+</div>
+
+<!-- JS file -->
+<script src="script.js"></script>
+</body>
+</html>
